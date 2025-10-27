@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigitAlchemy® - Quantimental Intelligence Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0"></script>
+  <style>
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fade-in 0.6s ease-out forwards;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.6); }
+    }
+    .animate-pulse-glow {
+      animation: pulse-glow 2s ease-in-out infinite;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const App = () => {
+      const [activeSection, setActiveSection] = useState('overview');
+      
+      useEffect(() => {
+        lucide.createIcons();
+      });
+
+      const sections = [
+        { id: 'overview', name: 'Quantimental Intelligence', icon: 'brain' },
+        { id: 'oracle', name: 'The DigitOracle Engine', icon: 'sparkles' },
+        { id: 'ecosystem', name: '20-Engine Architecture', icon: 'network' },
+        { id: 'outputs', name: 'Intelligence Outputs', icon: 'file-text' },
+        { id: 'organization', name: 'Organization', icon: 'building-2' },
+        { id: 'market', name: 'Market Context', icon: 'trending-up' },
+        { id: 'investment', name: 'Investment Thesis', icon: 'target' }
+      ];
+
+      return (
+        <div className="min-h-screen">
+          {/* Hero Header */}
+          <div className="bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-900 text-white">
+            <div className="max-w-7xl mx-auto px-6 py-16">
+              <div className="flex flex-col items-center justify-center mb-8">
+                <div className="w-20 h-20 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-2xl flex items-center justify-center animate-pulse-glow mb-4">
+                  <i data-lucide="brain" className="w-10 h-10"></i>
+                </div>
+                <div className="text-center">
+                  <h1 className="text-5xl font-bold mb-2">DigitAlchemy<sup className="text-2xl">®</sup></h1>
+                  <p className="text-2xl text-emerald-300">Quantimental Intelligence Platform</p>
+                </div>
+              </div>
+              
+              <div className="max-w-4xl mx-auto">
+                <div className="bg-gradient-to-r from-emerald-400/20 to-blue-400/20 backdrop-blur-sm rounded-2xl p-8 mb-8 border-2 border-emerald-300/50">
+                  <div className="text-3xl md:text-4xl font-bold text-white leading-relaxed text-center">
+                    Months become seconds. Complexity becomes clarity. Data becomes intelligence.
+                    <div className="text-emerald-300 mt-4">DigitAlchemy. Q2 2026.</div>
+                  </div>
+                </div>
+                <p className="text-2xl text-slate-300 leading-relaxed mb-8 text-center">
+                  Where <span className="text-emerald-300 font-bold">quantitative rigor</span> meets <span className="text-emerald-300 font-bold">fundamental insight</span> to create decision-ready intelligence for urban development.
+                </p>
+                <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+                  <div className="text-center mb-4">
+                    <div className="text-emerald-300 font-semibold text-lg mb-2">Powered by DigitOracle® AI Agent</div>
+                    <div className="text-slate-300 text-sm">Regulatory Intelligence • Compliance Analytics • Investment Modeling</div>
+                  </div>
+                  <div className="grid grid-cols-3 gap-6 mt-6">
+                    <div className="text-center">
+                      <div className="text-5xl font-bold mb-2">20</div>
+                      <div className="text-lg opacity-90">AI Engines</div>
+                      <div className="text-sm opacity-75">One Unified System</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-5xl font-bold mb-2">&lt;3 min</div>
+                      <div className="text-lg opacity-90">Complete Intelligence</div>
+                      <div className="text-sm opacity-75">From Input to Decision-Ready</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-5xl font-bold mb-2">Q2 2026</div>
+                      <div className="text-lg opacity-90">Market Launch</div>
+                      <div className="text-sm opacity-75">Development Since Q1 2025</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Navigation */}
+          <div className="sticky top-0 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm z-20">
+            <div className="max-w-7xl mx-auto">
+              <div className="flex overflow-x-auto">
+                {sections.map(section => (
+                  <button
+                    key={section.id}
+                    onClick={() => setActiveSection(section.id)}
+                    className={`flex items-center gap-2 px-6 py-4 font-semibold text-sm whitespace-nowrap transition-all border-b-2 ${
+                      activeSection === section.id
+                        ? 'text-slate-900 border-slate-900 bg-slate-50'
+                        : 'text-slate-600 border-transparent hover:text-slate-800 hover:border-slate-300'
+                    }`}
+                  >
+                    <i data-lucide={section.icon} className="w-4 h-4"></i>
+                    {section.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Content */}
+          <div className="max-w-7xl mx-auto px-6 py-12">
+            {activeSection === 'overview' && <Overview />}
+            {activeSection === 'oracle' && <Oracle />}
+            {activeSection === 'ecosystem' && <Ecosystem />}
+            {activeSection === 'outputs' && <Outputs />}
+            {activeSection === 'organization' && <Organization />}
+            {activeSection === 'market' && <Market />}
+            {activeSection === 'investment' && <Investment />}
+          </div>
+        </div>
+      );
+    };
+
+    const Overview = () => (
+      <div className="animate-fade-in space-y-12">
+        <div className="text-center mb-16">
+          <h2 className="text-6xl font-bold text-slate-900 mb-6">
+            Quantimental Intelligence:<br/>
+            <span className="gradient-text">Numbers + Narrative = Truth</span>
+          </h2>
+          <p className="text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed">
+            Traditional platforms force you to choose: either quantitative models without context, 
+            or qualitative narratives without rigor. DigitAlchemy unifies both into a single source of truth.
+          </p>
+        </div>
+
+        {/* Definition Grid */}
+        <div className="grid md:grid-cols-2 gap-8 mb-16">
+          <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 border-2 border-blue-200">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-16 h-16 bg-blue-600 rounded-xl flex items-center justify-center">
+                <i data-lucide="calculator" className="w-8 h-8 text-white"></i>
+              </div>
+              <h3 className="text-3xl font-bold text-blue-900">Quantitative</h3>
+            </div>
+            <div className="space-y-3 text-slate-700">
+              <div className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 text-blue-600 mt-1"></i>
+                <span>26 scored indicators across 6 domains (Technology, Sustainability, Infrastructure, Safety, Economic, Experience)</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 text-blue-600 mt-1"></i>
+                <span>Multi-scenario financial projections with NPV/IRR/Payback calculations</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 text-blue-600 mt-1"></i>
+                <span>32,000+ sensors with precise BOQs, validated pricing, and TCO analysis</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 text-blue-600 mt-1"></i>
+                <span>Compliance scoring tiers (65%/80%/95%) with regulatory verification</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl p-8 border-2 border-emerald-200">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-16 h-16 bg-emerald-600 rounded-xl flex items-center justify-center">
+                <i data-lucide="lightbulb" className="w-8 h-8 text-white"></i>
+              </div>
+              <h3 className="text-3xl font-bold text-emerald-900">Fundamental</h3>
+            </div>
+            <div className="space-y-3 text-slate-700">
+              <div className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                <span>AI-generated operational narratives for different stakeholder roles</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                <span>Strategic recommendations tailored to development type and market positioning</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                <span>Regulatory interpretation with compliance pathways and critical success factors</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                <span>Business case justifications with stakeholder-specific value propositions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* High-Level Workflows */}
+        <div className="mb-16">
+          <h3 className="text-4xl font-bold text-slate-900 mb-4 text-center">What DigitAlchemy Does</h3>
+          <p className="text-xl text-slate-600 text-center mb-12 max-w-3xl mx-auto">
+            From complex inputs to decision-ready intelligence in under 3 minutes
+          </p>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-xl border-2 border-slate-200 p-8 hover:border-emerald-400 hover:shadow-lg transition-all">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="map" className="w-6 h-6 text-emerald-600"></i>
+                </div>
+                <div>
+                  <h4 className="text-xl font-bold text-slate-900 mb-2">Master Plan Feasibility Analysis</h4>
+                  <div className="text-sm text-slate-600 mb-3">
+                    <span className="font-semibold">Input:</span> Site boundary, development type, target density
+                  </div>
+                  <div className="text-sm text-emerald-700 font-semibold">
+                    Output in &lt;3 min: Regulatory compliance status, cost model, sustainability rating, investment thesis
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border-2 border-slate-200 p-8 hover:border-emerald-400 hover:shadow-lg transition-all">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="network" className="w-6 h-6 text-blue-600"></i>
+                </div>
+                <div>
+                  <h4 className="text-xl font-bold text-slate-900 mb-2">Smart City Infrastructure Sizing</h4>
+                  <div className="text-sm text-slate-600 mb-3">
+                    <span className="font-semibold">Input:</span> Population target, land area, sustainability goals
+                  </div>
+                  <div className="text-sm text-emerald-700 font-semibold">
+                    Output in &lt;3 min: Technology requirements, sensor deployment plan, compliance pathway, ROI analysis
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border-2 border-slate-200 p-8 hover:border-emerald-400 hover:shadow-lg transition-all">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="building-2" className="w-6 h-6 text-purple-600"></i>
+                </div>
+                <div>
+                  <h4 className="text-xl font-bold text-slate-900 mb-2">Mixed-Use Development Optimization</h4>
+                  <div className="text-sm text-slate-600 mb-3">
+                    <span className="font-semibold">Input:</span> Plot specifications, zoning requirements, target certifications
+                  </div>
+                  <div className="text-sm text-emerald-700 font-semibold">
+                    Output in &lt;3 min: Optimal mix scenarios, cost-benefit analysis, regulatory roadmap, investor narrative
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border-2 border-slate-200 p-8 hover:border-emerald-400 hover:shadow-lg transition-all">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="leaf" className="w-6 h-6 text-green-600"></i>
+                </div>
+                <div>
+                  <h4 className="text-xl font-bold text-slate-900 mb-2">Sustainability Compliance Assessment</h4>
+                  <div className="text-sm text-slate-600 mb-3">
+                    <span className="font-semibold">Input:</span> Project parameters, certification targets (Estidama, LEED, ISO)
+                  </div>
+                  <div className="text-sm text-emerald-700 font-semibold">
+                    Output in &lt;3 min: Gap analysis, remediation costs, timeline to compliance, strategic recommendations
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border-2 border-slate-200 p-8 hover:border-emerald-400 hover:shadow-lg transition-all md:col-span-2">
+              <div className="flex items-start gap-4 mb-4">
+                <div className="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="briefcase" className="w-6 h-6 text-amber-600"></i>
+                </div>
+                <div className="flex-1">
+                  <h4 className="text-xl font-bold text-slate-900 mb-2">Investment Due Diligence Package</h4>
+                  <div className="text-sm text-slate-600 mb-3">
+                    <span className="font-semibold">Input:</span> Development proposal, financial targets, risk parameters
+                  </div>
+                  <div className="text-sm text-emerald-700 font-semibold">
+                    Output in &lt;3 min: Complete intelligence package with quantitative analysis + executive narrative
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* The Integration */}
+        <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-10 text-white">
+          <h3 className="text-3xl font-bold mb-6 text-center">The Integration: Why Both Matter</h3>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+              <div className="text-emerald-400 font-bold text-lg mb-3">Numbers Without Context</div>
+              <p className="text-slate-300 text-sm">Quantitative models alone produce accurate calculations but lack actionable insight. Decision-makers can't translate spreadsheets into strategy.</p>
+            </div>
+            <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+              <div className="text-emerald-400 font-bold text-lg mb-3">Narrative Without Rigor</div>
+              <p className="text-slate-300 text-sm">Qualitative reports provide compelling stories but lack verifiable precision. Investors can't underwrite narratives without numbers.</p>
+            </div>
+            <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-xl p-6 border-2 border-emerald-400">
+              <div className="text-white font-bold text-lg mb-3">Quantimental = Decision-Ready</div>
+              <p className="text-emerald-100 text-sm">The numbers inform the narrative. The narrative contextualizes the numbers. Everything traces back to the same source truth.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    );
+
+    const Oracle = () => (
+      <div className="animate-fade-in space-y-12">
+        <div className="text-center mb-16">
+          <h2 className="text-6xl font-bold text-slate-900 mb-6">The DigitOracle® Engine</h2>
+          <p className="text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed">
+            Not just automation. Not just AI. A regulatory intelligence engine that embeds decades of domain expertise 
+            into every calculation, every recommendation, every output.
+          </p>
+        </div>
+
+        {/* Three Pillars */}
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="bg-gradient-to-br from-purple-600 to-purple-700 rounded-2xl p-8 text-white border-4 border-purple-800">
+            <div className="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mb-6">
+              <i data-lucide="book-open" className="w-8 h-8"></i>
+            </div>
+            <h3 className="text-2xl font-bold mb-4">Regulatory Knowledge Base</h3>
+            <ul className="space-y-3 text-purple-100">
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Abu Dhabi UPC 2021 land use codes (VR, PL, R12-R55, SC, etc.)</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Plan Abu Dhabi 2030 (PRDM) streetscape and performance standards</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Estidama Pearl Rating System with sensor mandates</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>LEED equivalency mapping for international investors</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>ISO 37122 Sustainable Cities compliance framework</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-gradient-to-br from-cyan-600 to-cyan-700 rounded-2xl p-8 text-white border-4 border-cyan-800">
+            <div className="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mb-6">
+              <i data-lucide="database" className="w-8 h-8"></i>
+            </div>
+            <h3 className="text-2xl font-bold mb-4">Market Intelligence Database</h3>
+            <ul className="space-y-3 text-cyan-100">
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Regional AED pricing with min/avg/max ranges from validated sources</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Real-time sensor costs across 32+ technology categories</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Installation labor rates separate from equipment costs</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Multi-year OPEX models (maintenance, calibration, replacement)</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Property pricing by typology, location tier, and development type</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl p-8 text-white border-4 border-emerald-800">
+            <div className="w-16 h-16 bg-white/20 rounded-xl flex items-center justify-center mb-6">
+              <i data-lucide="sparkles" className="w-8 h-8"></i>
+            </div>
+            <h3 className="text-2xl font-bold mb-4">AI Reasoning Layer</h3>
+            <ul className="space-y-3 text-emerald-100">
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Advanced AI reasoning for complex analysis and stakeholder narratives</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Role-based scenario generation (Developer, Investor, Operator, Planner)</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Strategic recommendation synthesis from quantitative inputs</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Regulatory interpretation and compliance pathway mapping</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i data-lucide="check" className="w-5 h-5 mt-1"></i>
+                <span>Context-aware explanations that bridge technical and executive audiences</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* The Moat */}
+        <div className="bg-gradient-to-br from-slate-900 to-emerald-900 rounded-2xl p-10 text-white">
+          <h3 className="text-3xl font-bold mb-6">The Competitive Moat</h3>
+          <div className="space-y-6">
+            <p className="text-xl text-slate-200">
+              The defensible advantage isn't the AI — it's the <span className="text-emerald-400 font-bold">decade of domain expertise</span> encoded into the system:
+            </p>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+                <div className="text-emerald-400 font-bold text-lg mb-3">Regulatory Framework Integration</div>
+                <p className="text-slate-300 text-sm">Every Abu Dhabi land use code, PRDM standard, Estidama credit, and ISO requirement mapped to specific sensor deployments, compliance thresholds, and procurement specifications. This isn't scraped from PDFs — it's validated by practitioners.</p>
+              </div>
+              <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+                <div className="text-emerald-400 font-bold text-lg mb-3">Market Pricing Intelligence</div>
+                <p className="text-slate-300 text-sm">Not generic cost estimates from the internet. Actual regional vendor pricing for 32+ sensor categories with installation labor, connectivity infrastructure, and multi-year maintenance cycles. Updated continuously from real procurement data.</p>
+              </div>
+              <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+                <div className="text-emerald-400 font-bold text-lg mb-3">Multi-Stakeholder Output Generation</div>
+                <p className="text-slate-300 text-sm">The same input produces investor-grade financial models, procurement-ready BOQs, regulatory compliance reports, operational narratives, and livability benchmarks — all mathematically consistent. Traditional consultants can't coordinate this across teams.</p>
+              </div>
+              <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+                <div className="text-emerald-400 font-bold text-lg mb-3">Compliance Verification Automation</div>
+                <p className="text-slate-300 text-sm">Automatic validation against UPC requirements, Estidama prerequisites, PRDM streetscape standards, and ISO indicators. Catches non-compliance before submission, saving months of revision cycles.</p>
+              </div>
+            </div>
+            <div className="bg-emerald-600 rounded-xl p-6 border-2 border-emerald-400">
+              <p className="text-white text-lg font-semibold text-center">
+                This is a <span className="text-emerald-200">regulatory intelligence platform</span> that happens to use AI, 
+                not an AI platform that happens to know some regulations.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* How It Works */}
+        <div className="bg-white rounded-2xl border-2 border-slate-200 p-10">
+          <h3 className="text-3xl font-bold text-slate-900 mb-8 text-center">How DigitOracle Processes Intelligence</h3>
+          <div className="space-y-6">
+            <div className="flex items-start gap-6">
+              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-xl">1</div>
+              <div>
+                <div className="text-xl font-bold text-slate-900 mb-2">Input Reception (Multiple Pathways)</div>
+                <p className="text-slate-600">Master Planner accepts parametric inputs (site size, population, budget). Individual Planner uses land use codes + plot parameters. PDF/IFC Upload processes existing plans. All three feed the same intelligence engine.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-6">
+              <div className="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-xl">2</div>
+              <div>
+                <div className="text-xl font-bold text-slate-900 mb-2">Regulatory Validation</div>
+                <p className="text-slate-600">Cross-references inputs against UPC 2021, PRDM standards, Estidama requirements, and ISO 37122 indicators. Flags non-compliance immediately with specific remediation pathways.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-6">
+              <div className="w-16 h-16 bg-cyan-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-xl">3</div>
+              <div>
+                <div className="text-xl font-bold text-slate-900 mb-2">Quantitative Analysis (20 Engines)</div>
+                <p className="text-slate-600">Financial projection engine calculates NPV/IRR/Payback across three scenarios. IoT deployment engine generates sensor specifications and BOQs. BIM engine creates 3D models. Schedule engine builds baseline timelines. All mathematically synchronized.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-6">
+              <div className="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-xl">4</div>
+              <div>
+                <div className="text-xl font-bold text-slate-900 mb-2">Fundamental Synthesis (AI Reasoning)</div>
+                <p className="text-slate-600">Advanced AI reasoning interprets quantitative outputs to generate role-based narratives, strategic recommendations, compliance pathways, and business case justifications. Context-aware explanations bridge technical and executive audiences.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-6">
+              <div className="w-16 h-16 bg-rose-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-xl">5</div>
+              <div>
+                <div className="text-xl font-bold text-slate-900 mb-2">Output Generation (&lt;3 Minutes)</div>
+                <p className="text-slate-600">Complete intelligence package: Financial reports, BIM models (RVT + IFC), IoT deployment plans, compliance reports, livability scoring, project schedules, BOQs, and stakeholder narratives. All traceable to the same source truth.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+
+    const Ecosystem = () => (
+      <div className="animate-fade-in space-y-12">
+        <div className="text-center mb-16">
+          <h2 className="text-6xl font-bold text-slate-900 mb-6">20-Engine Architecture</h2>
+          <p className="text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed">
+            Not separate tools. One unified digital thread where every engine informs every other engine in real-time.
+          </p>
+        </div>
+
+        {/* Engine Categories */}
+        <div className="space-y-8">
+          {/* Regulatory & Compliance */}
+          <div className="bg-purple-50 rounded-2xl p-8 border-2 border-purple-200">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center">
+                <i data-lucide="shield-check" className="w-6 h-6 text-white"></i>
+              </div>
+              <h3 className="text-2xl font-bold text-purple-900">Regulatory & Compliance Intelligence</h3>
+            </div>
+            <div className="grid md:grid-cols-4 gap-4">
+              <div className="bg-white rounded-lg p-4 border border-purple-200">
+                <div className="font-bold text-slate-900 mb-1">UPC Validator</div>
+                <div className="text-sm text-slate-600">Land use compliance</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-purple-200">
+                <div className="font-bold text-slate-900 mb-1">PRDM Checker</div>
+                <div className="text-sm text-slate-600">Streetscape standards</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-purple-200">
+                <div className="font-bold text-slate-900 mb-1">Estidama Engine</div>
+                <div className="text-sm text-slate-600">Pearl Rating automation</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-purple-200">
+                <div className="font-bold text-slate-900 mb-1">ISO 37122 Mapper</div>
+                <div className="text-sm text-slate-600">Smart city indicators</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Financial Intelligence */}
+          <div className="bg-emerald-50 rounded-2xl p-8 border-2 border-emerald-200">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-12 h-12 bg-emerald-600 rounded-xl flex items-center justify-center">
+                <i data-lucide="dollar-sign" className="w-6 h-6 text-white"></i>
+              </div>
+              <h3 className="text-2xl font-bold text-emerald-900">Financial Intelligence</h3>
+            </div>
+            <div className="grid md:grid-cols-4 gap-4">
+              <div className="bg-white rounded-lg p-4 border border-emerald-200">
+                <div className="font-bold text-slate-900 mb-1">NPV/IRR Calculator</div>
+                <div className="text-sm text-slate-600">Multi-scenario modeling</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-emerald-200">
+                <div className="font-bold text-slate-900 mb-1">Revenue Projector</div>
+                <div className="text-sm text-slate-600">15-year cash flows</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-emerald-200">
+                <div className="font-bold text-slate-900 mb-1">Cost Estimator</div>
+                <div className="text-sm text-slate-600">Land + development budget</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-emerald-200">
+                <div className="font-bold text-slate-900 mb-1">Sensitivity Analyzer</div>
+                <div className="text-sm text-slate-600">Risk assessment</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Technical Intelligence */}
+          <div className="bg-cyan-50 rounded-2xl p-8 border-2 border-cyan-200">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-12 h-12 bg-cyan-600 rounded-xl flex items-center justify-center">
+                <i data-lucide="cpu" className="w-6 h-6 text-white"></i>
+              </div>
+              <h3 className="text-2xl font-bold text-cyan-900">Technical Intelligence</h3>
+            </div>
+            <div className="grid md:grid-cols-4 gap-4">
+              <div className="bg-white rounded-lg p-4 border border-cyan-200">
+                <div className="font-bold text-slate-900 mb-1">BIM Generator</div>
+                <div className="text-sm text-slate-600">RVT + IFC models</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-cyan-200">
+                <div className="font-bold text-slate-900 mb-1">IoT Architect</div>
+                <div className="text-sm text-slate-600">Sensor deployment plans</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-cyan-200">
+                <div className="font-bold text-slate-900 mb-1">BOQ Generator</div>
+                <div className="text-sm text-slate-600">Procurement specifications</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-cyan-200">
+                <div className="font-bold text-slate-900 mb-1">Schedule Builder</div>
+                <div className="text-sm text-slate-600">WBS timelines</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Performance Intelligence */}
+          <div className="bg-rose-50 rounded-2xl p-8 border-2 border-rose-200">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-12 h-12 bg-rose-600 rounded-xl flex items-center justify-center">
+                <i data-lucide="heart" className="w-6 h-6 text-white"></i>
+              </div>
+              <h3 className="text-2xl font-bold text-rose-900">Performance Intelligence</h3>
+            </div>
+            <div className="grid md:grid-cols-4 gap-4">
+              <div className="bg-white rounded-lg p-4 border border-rose-200">
+                <div className="font-bold text-slate-900 mb-1">Livability Scorer</div>
+                <div className="text-sm text-slate-600">26-indicator assessment</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-rose-200">
+                <div className="font-bold text-slate-900 mb-1">Benchmark Engine</div>
+                <div className="text-sm text-slate-600">Global city comparison</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-rose-200">
+                <div className="font-bold text-slate-900 mb-1">Sustainability Analyzer</div>
+                <div className="text-sm text-slate-600">Resource efficiency</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-rose-200">
+                <div className="font-bold text-slate-900 mb-1">Safety Evaluator</div>
+                <div className="text-sm text-slate-600">Security coverage</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Narrative Intelligence */}
+          <div className="bg-amber-50 rounded-2xl p-8 border-2 border-amber-200">
+            <div className="flex items-center gap-4 mb-6">
+              <div className="w-12 h-12 bg-amber-600 rounded-xl flex items-center justify-center">
+                <i data-lucide="message-square" className="w-6 h-6 text-white"></i>
+              </div>
+              <h3 className="text-2xl font-bold text-amber-900">Narrative Intelligence (AI-Powered)</h3>
+            </div>
+            <div className="grid md:grid-cols-4 gap-4">
+              <div className="bg-white rounded-lg p-4 border border-amber-200">
+                <div className="font-bold text-slate-900 mb-1">Scenario Generator</div>
+                <div className="text-sm text-slate-600">Role-based narratives</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-amber-200">
+                <div className="font-bold text-slate-900 mb-1">Strategy Synthesizer</div>
+                <div className="text-sm text-slate-600">Recommendations</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-amber-200">
+                <div className="font-bold text-slate-900 mb-1">Compliance Interpreter</div>
+                <div className="text-sm text-slate-600">Regulatory pathways</div>
+              </div>
+              <div className="bg-white rounded-lg p-4 border border-amber-200">
+                <div className="font-bold text-slate-900 mb-1">Business Case Builder</div>
+                <div className="text-sm text-slate-600">Stakeholder justifications</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* The Digital Thread */}
+        <div className="bg-gradient-to-br from-slate-900 to-emerald-900 rounded-2xl p-10 text-white">
+          <h3 className="text-3xl font-bold mb-6 text-center">The Digital Thread: How Engines Connect</h3>
+          <div className="max-w-4xl mx-auto">
+            <div className="space-y-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="zap" className="w-6 h-6"></i>
+                </div>
+                <p className="text-slate-200">Financial projections drive sensor deployment budgets (IoT Architect uses CAPEX constraints)</p>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="zap" className="w-6 h-6"></i>
+                </div>
+                <p className="text-slate-200">Estidama compliance requirements auto-populate mandatory sensor counts (BOQ Generator inherits quantities)</p>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="zap" className="w-6 h-6"></i>
+                </div>
+                <p className="text-slate-200">BIM models inform construction schedules (Schedule Builder extracts quantities and sequences)</p>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="zap" className="w-6 h-6"></i>
+                </div>
+                <p className="text-slate-200">Livability scores identify performance gaps (Strategy Synthesizer generates improvement recommendations)</p>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-emerald-600 rounded-lg flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="zap" className="w-6 h-6"></i>
+                </div>
+                <p className="text-slate-200">UPC validation flags non-compliance (Scenario Generator explains remediation pathways to different stakeholders)</p>
+              </div>
+            </div>
+            <div className="mt-8 bg-emerald-600 rounded-xl p-6 border-2 border-emerald-400">
+              <p className="text-white text-lg font-semibold text-center">
+                Change one parameter → every downstream output automatically recalculates in real-time. 
+                Traditional consultants require weeks to resynchronize disconnected workstreams.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+
+    const Outputs = () => (
+      <div className="animate-fade-in space-y-12">
+        <div className="text-center mb-16">
+          <h2 className="text-6xl font-bold text-slate-900 mb-6">Intelligence Outputs</h2>
+          <p className="text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed">
+            Every input generates a complete intelligence package in under 3 minutes. 
+            All outputs mathematically synchronized and traceable to the same source truth.
+          </p>
+        </div>
+
+        {/* Output Grid */}
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Financial Intelligence */}
+          <div className="bg-white rounded-xl border-2 border-slate-200 overflow-hidden hover:border-emerald-400 transition-all">
+            <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 p-6 text-white">
+              <div className="flex items-center gap-4 mb-2">
+                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                  <i data-lucide="dollar-sign" className="w-6 h-6"></i>
+                </div>
+                <h3 className="text-2xl font-bold">Financial Intelligence</h3>
+              </div>
+              <p className="text-emerald-100">Multi-scenario modeling • Long-term projections</p>
+            </div>
+            <div className="p-6">
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-emerald-600 mt-0.5"></i>
+                  <span className="text-slate-700">NPV/IRR calculations across multiple probability scenarios</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-emerald-600 mt-0.5"></i>
+                  <span className="text-slate-700">Multi-year cash flow projections aligned to construction phasing</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-emerald-600 mt-0.5"></i>
+                  <span className="text-slate-700">Sensitivity analysis for key market variables</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-emerald-600 mt-0.5"></i>
+                  <span className="text-slate-700">Risk assessment with probabilistic modeling</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Master Plan */}
+          <div className="bg-white rounded-xl border-2 border-slate-200 overflow-hidden hover:border-blue-400 transition-all">
+            <div className="bg-gradient-to-br from-blue-600 to-blue-700 p-6 text-white">
+              <div className="flex items-center gap-4 mb-2">
+                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                  <i data-lucide="map" className="w-6 h-6"></i>
+                </div>
+                <h3 className="text-2xl font-bold">Master Plan Reports</h3>
+              </div>
+              <p className="text-blue-100">Land use framework • Sensor architecture</p>
+            </div>
+            <div className="p-6">
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-blue-600 mt-0.5"></i>
+                  <span className="text-slate-700">Compliant land use distribution by component and area</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-blue-600 mt-0.5"></i>
+                  <span className="text-slate-700">Three-tier sensor deployment strategies with compliance targets</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-blue-600 mt-0.5"></i>
+                  <span className="text-slate-700">AI-generated operational narratives for key stakeholder roles</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-blue-600 mt-0.5"></i>
+                  <span className="text-slate-700">Population density optimization and infrastructure phasing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Livability Index */}
+          <div className="bg-white rounded-xl border-2 border-slate-200 overflow-hidden hover:border-rose-400 transition-all">
+            <div className="bg-gradient-to-br from-rose-600 to-rose-700 p-6 text-white">
+              <div className="flex items-center gap-4 mb-2">
+                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                  <i data-lucide="heart" className="w-6 h-6"></i>
+                </div>
+                <h3 className="text-2xl font-bold">Smart Livability Index</h3>
+              </div>
+              <p className="text-rose-100">Multi-domain quality scoring • Global benchmarking</p>
+            </div>
+            <div className="p-6">
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-rose-600 mt-0.5"></i>
+                  <span className="text-slate-700">Six quality-of-life domains: Technology, Sustainability, Infrastructure, Safety, Economic, Experience</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-rose-600 mt-0.5"></i>
+                  <span className="text-slate-700">Quantified scoring system with composite index calculation</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-rose-600 mt-0.5"></i>
+                  <span className="text-slate-700">Benchmarking against leading global smart cities</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-rose-600 mt-0.5"></i>
+                  <span className="text-slate-700">Actionable insights for performance improvement</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Compliance Reports */}
+          <div className="bg-white rounded-xl border-2 border-slate-200 overflow-hidden hover:border-amber-400 transition-all">
+            <div className="bg-gradient-to-br from-amber-600 to-amber-700 p-6 text-white">
+              <div className="flex items-center gap-4 mb-2">
+                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                  <i data-lucide="shield-check" className="w-6 h-6"></i>
+                </div>
+                <h3 className="text-2xl font-bold">Regulatory Compliance</h3>
+              </div>
+              <p className="text-amber-100">Automated verification • Multi-standard support</p>
+            </div>
+            <div className="p-6">
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-amber-600 mt-0.5"></i>
+                  <span className="text-slate-700">Estidama Pearl Rating System compliance across all Pearl levels</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-amber-600 mt-0.5"></i>
+                  <span className="text-slate-700">Credit-by-credit analysis with achievement pathways</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-amber-600 mt-0.5"></i>
+                  <span className="text-slate-700">LEED equivalency mapping for international investors</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-amber-600 mt-0.5"></i>
+                  <span className="text-slate-700">Prerequisite verification and documentation guidance</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* IoT Deployment */}
+          <div className="bg-white rounded-xl border-2 border-slate-200 overflow-hidden hover:border-teal-400 transition-all">
+            <div className="bg-gradient-to-br from-teal-600 to-teal-700 p-6 text-white">
+              <div className="flex items-center gap-4 mb-2">
+                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                  <i data-lucide="radio" className="w-6 h-6"></i>
+                </div>
+                <h3 className="text-2xl font-bold">IoT Deployment Plans</h3>
+              </div>
+              <p className="text-teal-100">Multi-tier strategies • Complete procurement specs</p>
+            </div>
+            <div className="p-6">
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-teal-600 mt-0.5"></i>
+                  <span className="text-slate-700">Three deployment tiers with varying compliance coverage targets</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-teal-600 mt-0.5"></i>
+                  <span className="text-slate-700">Complete sensor specifications and bills of quantities</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-teal-600 mt-0.5"></i>
+                  <span className="text-slate-700">Real-time pricing from validated regional cost databases</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-teal-600 mt-0.5"></i>
+                  <span className="text-slate-700">Multi-year TCO analysis with ROI and payback metrics</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Enterprise Schedule */}
+          <div className="bg-white rounded-xl border-2 border-slate-200 overflow-hidden hover:border-cyan-400 transition-all">
+            <div className="bg-gradient-to-br from-cyan-600 to-cyan-700 p-6 text-white">
+              <div className="flex items-center gap-4 mb-2">
+                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                  <i data-lucide="calendar" className="w-6 h-6"></i>
+                </div>
+                <h3 className="text-2xl font-bold">Baseline Schedules</h3>
+              </div>
+              <p className="text-cyan-100">WBS-structured timelines • Export-ready formats</p>
+            </div>
+            <div className="p-6">
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-cyan-600 mt-0.5"></i>
+                  <span className="text-slate-700">Comprehensive baseline schedules with hierarchical WBS structure</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-cyan-600 mt-0.5"></i>
+                  <span className="text-slate-700">Task dependencies, durations, and logical sequencing</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-cyan-600 mt-0.5"></i>
+                  <span className="text-slate-700">Export formats compatible with enterprise planning systems</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-cyan-600 mt-0.5"></i>
+                  <span className="text-slate-700">Synchronized with financial phasing and resource allocation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* BIM Models */}
+          <div className="bg-white rounded-xl border-2 border-slate-200 overflow-hidden hover:border-purple-400 transition-all">
+            <div className="bg-gradient-to-br from-purple-600 to-purple-700 p-6 text-white">
+              <div className="flex items-center gap-4 mb-2">
+                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                  <i data-lucide="box" className="w-6 h-6"></i>
+                </div>
+                <h3 className="text-2xl font-bold">BIM Models</h3>
+              </div>
+              <p className="text-purple-100">Multi-format 3D geometry • Open standards</p>
+            </div>
+            <div className="p-6">
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-purple-600 mt-0.5"></i>
+                  <span className="text-slate-700">Intelligent 3D building models with element classification</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-purple-600 mt-0.5"></i>
+                  <span className="text-slate-700">IFC open standard exports for platform interoperability</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-purple-600 mt-0.5"></i>
+                  <span className="text-slate-700">Native Revit formats with parametric families</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-purple-600 mt-0.5"></i>
+                  <span className="text-slate-700">Interactive visualization and model validation tools</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* AI Narratives */}
+          <div className="bg-white rounded-xl border-2 border-slate-200 overflow-hidden hover:border-indigo-400 transition-all">
+            <div className="bg-gradient-to-br from-indigo-600 to-indigo-700 p-6 text-white">
+              <div className="flex items-center gap-4 mb-2">
+                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                  <i data-lucide="message-square" className="w-6 h-6"></i>
+                </div>
+                <h3 className="text-2xl font-bold">AI-Generated Narratives</h3>
+              </div>
+              <p className="text-indigo-100">Stakeholder communication • Strategic insights</p>
+            </div>
+            <div className="p-6">
+              <div className="space-y-3">
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-indigo-600 mt-0.5"></i>
+                  <span className="text-slate-700">Role-based operational scenarios (Developer, Investor, Operator, Emergency Services)</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-indigo-600 mt-0.5"></i>
+                  <span className="text-slate-700">Strategic recommendations tailored to development type</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-indigo-600 mt-0.5"></i>
+                  <span className="text-slate-700">Compliance pathway explanations for non-technical audiences</span>
+                </div>
+                <div className="flex items-start gap-3">
+                  <i data-lucide="check" className="w-5 h-5 text-indigo-600 mt-0.5"></i>
+                  <span className="text-slate-700">Business case justifications with context-aware reasoning</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Multi-Entry Points */}
+        <div className="bg-gradient-to-br from-slate-900 to-emerald-900 rounded-2xl p-10 text-white">
+          <h3 className="text-3xl font-bold mb-6 text-center">Three Entry Points, One Digital Thread</h3>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+              <div className="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center mb-4">
+                <i data-lucide="sliders" className="w-6 h-6"></i>
+              </div>
+              <div className="text-xl font-bold mb-3">Master Planner</div>
+              <p className="text-slate-300 text-sm mb-4">Parametric inputs for large-scale developments. Site size, population, budget, settlement type → Complete master plan with land use distribution and infrastructure phasing.</p>
+              <div className="text-emerald-400 text-sm font-semibold">Best for: Master developers, government planners</div>
+            </div>
+            <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+              <div className="w-12 h-12 bg-cyan-600 rounded-lg flex items-center justify-center mb-4">
+                <i data-lucide="grid-3x3" className="w-6 h-6"></i>
+              </div>
+              <div className="text-xl font-bold mb-3">Individual Planner</div>
+              <p className="text-slate-300 text-sm mb-4">Land use code + plot parameters for single developments. Select from Abu Dhabi UPC codes (VR, PL, R12-R55, SC) → IoT deployment and compliance reports.</p>
+              <div className="text-emerald-400 text-sm font-semibold">Best for: Architects, developers, engineers</div>
+            </div>
+            <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+              <div className="w-12 h-12 bg-rose-600 rounded-lg flex items-center justify-center mb-4">
+                <i data-lucide="upload" className="w-6 h-6"></i>
+              </div>
+              <div className="text-xl font-bold mb-3">PDF/IFC Upload</div>
+              <p className="text-slate-300 text-sm mb-4">Existing plans validated and analyzed. Upload floor plans or BIM models → Sensor analysis, area calculations, compliance validation, and improvement recommendations.</p>
+              <div className="text-emerald-400 text-sm font-semibold">Best for: Validation, retrofits, due diligence</div>
+            </div>
+          </div>
+          <div className="mt-8 bg-emerald-600 rounded-xl p-6 border-2 border-emerald-400">
+            <p className="text-white text-lg font-semibold text-center">
+              All three pathways generate the same comprehensive output suite: Financial projections, BIM models, IoT plans, 
+              compliance reports, livability scoring, schedules, BOQs, and narratives. Choose your preferred workflow.
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+
+    const Organization = () => {
+      useEffect(() => {
+        // Initialize Team Growth Chart
+        const teamCtx = document.getElementById('teamGrowthChart');
+        if (teamCtx) {
+          new Chart(teamCtx, {
+            type: 'bar',
+            data: {
+              labels: ['Q1 2025 - Q1 2026\n(Development)', 'Q2 2026\n(Launch)', 'Q3 2026+\n(Expansion)'],
+              datasets: [{
+                label: 'Team Size',
+                data: [6.5, 16, 26],
+                backgroundColor: ['#10b981', '#3b82f6', '#a855f7'],
+                borderWidth: 0
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: {
+                legend: {
+                  display: false
+                },
+                tooltip: {
+                  callbacks: {
+                    label: function(context) {
+                      return 'Team Members: ' + Math.round(context.parsed.y);
+                    }
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 30,
+                  ticks: {
+                    stepSize: 5
+                  },
+                  title: {
+                    display: true,
+                    text: 'Number of Team Members',
+                    font: {
+                      weight: 'bold'
+                    }
+                  }
+                }
+              }
+            }
+          });
+        }
+      }, []);
+
+      return (
+      <div className="animate-fade-in space-y-12">
+        <div className="text-center mb-16">
+          <h2 className="text-6xl font-bold text-slate-900 mb-6">Organization & Leadership</h2>
+          <p className="text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed">
+            Headquarters in Abu Dhabi Global Market (ADGM). Led by a team with Fortune 500 experience and deep regional expertise.
+          </p>
+        </div>
+
+        {/* Leadership */}
+        <div className="bg-white rounded-2xl border-2 border-slate-200 p-10">
+          <h3 className="text-3xl font-bold text-slate-900 mb-8 text-center">Founder & Executive Leadership</h3>
+          <div className="max-w-4xl mx-auto">
+            <div className="bg-gradient-to-br from-slate-50 to-emerald-50 rounded-xl p-8 border-2 border-emerald-200">
+              <div className="flex items-start gap-6">
+                <div className="w-24 h-24 bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-full flex items-center justify-center flex-shrink-0">
+                  <span className="text-4xl font-bold text-white">KW</span>
+                </div>
+                <div className="flex-1">
+                  <h4 className="text-2xl font-bold text-slate-900 mb-2">Kendall Wilson</h4>
+                  <div className="text-emerald-700 font-semibold mb-4">Founder & CEO • Creator of DigitalAbbot®</div>
+                  <div className="space-y-3 text-slate-700">
+                    <p><span className="font-semibold">Background:</span> Digital transformation leader specializing in AI-driven urban intelligence, Digital Twin implementations, and Smart City infrastructure projects</p>
+                    <p><span className="font-semibold">Fortune 500 Experience:</span> Meta (Northern Europe Regional Programs), Google/Exyte (APAC Data Centers), Parsons Corporation (MENA Infrastructure)</p>
+                    <p><span className="font-semibold">Credentials:</span> DBA Digital Leadership (Golden Gate University, in progress), MIT AI/Smart Cities specialization, MSc Project Management, MBA Data Analytics, PMP, PBA, AI Professional</p>
+                    <p><span className="font-semibold">Recognition:</span> Named "One of The 10 Influential Leaders Leading the Digital Twin Revolution in 2025"</p>
+                    <p><span className="font-semibold">Standards Contributions:</span> Active contributor to ISO specifications on Smart City, Quality, Digital Twin, and Digital Transformation</p>
+                    <p><span className="font-semibold">UAE Status:</span> Golden Visa holder</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Registered Trademarks */}
+        <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 border-2 border-purple-200">
+          <h3 className="text-2xl font-bold text-purple-900 mb-6 text-center">Registered Intellectual Property</h3>
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+            <div className="bg-white rounded-xl p-6 border border-purple-200">
+              <div className="text-xl font-bold text-slate-900 mb-2">DigitalAbbot<sup>®</sup></div>
+              <p className="text-slate-600 text-sm">Registered trademark for urban intelligence platforms and digital transformation services</p>
+            </div>
+            <div className="bg-white rounded-xl p-6 border border-purple-200">
+              <div className="text-xl font-bold text-slate-900 mb-2">DigitAlchemy<sup>®</sup></div>
+              <p className="text-slate-600 text-sm">Registered trademark for quantimental intelligence systems and regulatory compliance analytics</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Project Timeline */}
+        <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-10 text-white">
+          <h3 className="text-3xl font-bold mb-8 text-center">Project Timeline</h3>
+          <div className="grid md:grid-cols-4 gap-6">
+            <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+              <div className="text-2xl font-bold mb-2">Q1 2025</div>
+              <div className="text-blue-200 font-semibold mb-3">Project Inception</div>
+              <ul className="text-sm text-blue-100 space-y-1">
+                <li>• Platform concept development</li>
+                <li>• Regulatory knowledge base initiation</li>
+                <li>• Core engine architecture</li>
+              </ul>
+            </div>
+            <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+              <div className="text-2xl font-bold mb-2">Q2-Q4 2025</div>
+              <div className="text-blue-200 font-semibold mb-3">Development Phase</div>
+              <ul className="text-sm text-blue-100 space-y-1">
+                <li>• 20-engine architecture build</li>
+                <li>• DigitOracle AI agent training</li>
+                <li>• Output template development</li>
+                <li>• Beta testing with pilot projects</li>
+              </ul>
+            </div>
+            <div className="bg-emerald-400/20 backdrop-blur rounded-xl p-6 border-2 border-emerald-300 shadow-lg">
+              <div className="text-2xl font-bold mb-2">Q1-Q2 2026</div>
+              <div className="text-emerald-100 font-semibold mb-3">Go-to-Market Launch</div>
+              <ul className="text-sm text-white space-y-1">
+                <li>• Commercial platform launch</li>
+                <li>• Sales team deployment</li>
+                <li>• Initial customer acquisition</li>
+                <li>• Case study generation</li>
+              </ul>
+            </div>
+            <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+              <div className="text-2xl font-bold mb-2">Q3 2026+</div>
+              <div className="text-blue-200 font-semibold mb-3">Scale & Expansion</div>
+              <ul className="text-sm text-blue-100 space-y-1">
+                <li>• Regional market expansion</li>
+                <li>• Enterprise client acquisition</li>
+                <li>• Government partnerships</li>
+                <li>• GCC market penetration</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        {/* Organizational Structure & Growth Plan */}
+        <div className="bg-white rounded-2xl border-2 border-slate-200 p-10">
+          <h3 className="text-3xl font-bold text-slate-900 mb-8 text-center">Organizational Structure & Growth</h3>
+          
+          {/* Org Chart */}
+          <div className="mb-12">
+            <div className="max-w-5xl mx-auto">
+              {/* CEO Level */}
+              <div className="flex justify-center mb-8">
+                <div className="bg-gradient-to-br from-blue-600 to-blue-700 text-white rounded-xl p-6 text-center max-w-xs shadow-lg">
+                  <div className="text-2xl font-bold mb-2">CEO & Founder</div>
+                  <div className="text-blue-200 mb-2">[Founding Executive]</div>
+                  <div className="text-sm text-blue-100">Strategy, Vision, Investor Relations</div>
+                </div>
+              </div>
+              
+              {/* VP Level */}
+              <div className="grid md:grid-cols-3 gap-6 mb-8">
+                <div className="bg-gradient-to-br from-indigo-600 to-indigo-700 text-white rounded-xl p-6 text-center shadow-lg">
+                  <div className="text-xl font-bold mb-2">CTO</div>
+                  <div className="text-indigo-200 mb-2">[To Be Hired]</div>
+                  <div className="text-sm text-indigo-100">Technology & Product</div>
+                </div>
+                <div className="bg-gradient-to-br from-green-600 to-green-700 text-white rounded-xl p-6 text-center shadow-lg">
+                  <div className="text-xl font-bold mb-2">VP Sales & Marketing</div>
+                  <div className="text-green-200 mb-2">[To Be Hired]</div>
+                  <div className="text-sm text-green-100">Revenue & Growth</div>
+                </div>
+                <div className="bg-gradient-to-br from-purple-600 to-purple-700 text-white rounded-xl p-6 text-center shadow-lg">
+                  <div className="text-xl font-bold mb-2">VP Operations</div>
+                  <div className="text-purple-200 mb-2">[To Be Hired]</div>
+                  <div className="text-sm text-purple-100">Finance & Operations</div>
+                </div>
+              </div>
+              
+              {/* Team Level */}
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="space-y-3">
+                  <div className="bg-indigo-50 rounded-lg p-4 border-2 border-indigo-200">
+                    <div className="font-bold text-slate-900 mb-1">Development Team</div>
+                    <div className="text-xs text-slate-600 space-y-1">
+                      <div>• Back-End Developer</div>
+                      <div>• UI/Visualization Developer</div>
+                      <div>• AI Lifecycle Developer</div>
+                      <div>• 4D/5D Simulation Developer</div>
+                    </div>
+                  </div>
+                  <div className="bg-indigo-50 rounded-lg p-4 border-2 border-indigo-200">
+                    <div className="font-bold text-slate-900 mb-1">Product Manager</div>
+                    <div className="text-sm text-slate-600">Post-Launch (Q3 2026)</div>
+                  </div>
+                  <div className="bg-indigo-50 rounded-lg p-4 border-2 border-indigo-200">
+                    <div className="font-bold text-slate-900 mb-1">DevOps Engineer</div>
+                    <div className="text-sm text-slate-600">Q2 2026 (Launch)</div>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <div className="bg-green-50 rounded-lg p-4 border-2 border-green-200">
+                    <div className="font-bold text-slate-900 mb-1">Sales Team</div>
+                    <div className="text-xs text-slate-600 space-y-1">
+                      <div>• 2-3 Account Executives</div>
+                      <div>• Regional Sales Managers (post-launch)</div>
+                      <div>• Enterprise Sales Specialists (Q3+)</div>
+                    </div>
+                  </div>
+                  <div className="bg-green-50 rounded-lg p-4 border-2 border-green-200">
+                    <div className="font-bold text-slate-900 mb-1">Marketing Lead</div>
+                    <div className="text-sm text-slate-600">Q2 2026 (Launch)</div>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <div className="bg-purple-50 rounded-lg p-4 border-2 border-purple-200">
+                    <div className="font-bold text-slate-900 mb-1">Customer Success</div>
+                    <div className="text-xs text-slate-600 space-y-1">
+                      <div>• 2-3 Customer Success Managers</div>
+                      <div>• Onboarding & retention focus</div>
+                    </div>
+                  </div>
+                  <div className="bg-purple-50 rounded-lg p-4 border-2 border-purple-200">
+                    <div className="font-bold text-slate-900 mb-1">Finance Manager</div>
+                    <div className="text-sm text-slate-600">Post-Launch (Q3 2026)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Growth Timeline */}
+          <div className="bg-gradient-to-br from-slate-50 to-emerald-50 rounded-xl p-8 border-2 border-emerald-200">
+            <h4 className="text-2xl font-bold text-slate-900 mb-6 text-center">Team Growth Timeline</h4>
+            <div className="mb-8 bg-white rounded-xl p-6 border border-emerald-200">
+              <canvas id="teamGrowthChart" style={{maxHeight: '300px'}}></canvas>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              <div>
+                <div className="text-emerald-600 font-bold mb-3">Q1 2025 - Q1 2026 (Development)</div>
+                <ul className="space-y-2 text-sm text-slate-700">
+                  <li>• Founder/CEO (full-time)</li>
+                  <li>• Back-End Developer (platform architecture & APIs)</li>
+                  <li>• UI/Visualization Developer (static dashboards & interfaces)</li>
+                  <li>• AI Lifecycle Developer (storyboards & agent orchestration)</li>
+                  <li>• 4D/5D Simulation Developer (temporal & cost modeling)</li>
+                  <li>• Technical advisors/consultants</li>
+                  <li>• Total: 5-8 team members</li>
+                </ul>
+              </div>
+              <div>
+                <div className="text-emerald-600 font-bold mb-3">Q2 2026 (Launch & Scale)</div>
+                <ul className="space-y-2 text-sm text-slate-700">
+                  <li>• Add CTO (technical leadership & product strategy)</li>
+                  <li>• Add VP Sales & Marketing (revenue & growth strategy)</li>
+                  <li>• 2-3 Account Executives (enterprise sales)</li>
+                  <li>• 2-3 Customer Success Managers (client onboarding & retention)</li>
+                  <li>• Marketing Lead (brand positioning & demand generation)</li>
+                  <li>• DevOps Engineer (deployment & infrastructure)</li>
+                  <li>• Total: 14-18 team members</li>
+                </ul>
+              </div>
+              <div>
+                <div className="text-emerald-600 font-bold mb-3">Q3 2026+ (Expansion)</div>
+                <ul className="space-y-2 text-sm text-slate-700">
+                  <li>• Add VP Operations (finance, legal, HR)</li>
+                  <li>• Product Manager (roadmap & feature prioritization)</li>
+                  <li>• Finance Manager (financial planning & reporting)</li>
+                  <li>• Regional Sales Managers (Dubai, KSA expansion)</li>
+                  <li>• Enterprise Sales Specialists (government & large developers)</li>
+                  <li>• Additional engineers (feature development)</li>
+                  <li>• Total: 22-30 team members</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Strategic Positioning */}
+        <div className="bg-white rounded-2xl border-2 border-slate-200 p-10">
+          <h3 className="text-3xl font-bold text-slate-900 mb-8 text-center">Strategic Positioning</h3>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div>
+              <div className="text-xl font-bold text-slate-900 mb-4">Abu Dhabi Advantage</div>
+              <div className="space-y-3 text-slate-700">
+                <div className="flex items-start gap-2">
+                  <i data-lucide="map-pin" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span>Headquarters in ADGM (Abu Dhabi Global Market) providing international business framework</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="building" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span>Direct access to Abu Dhabi's multi-billion dollar development pipeline through established network</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="shield-check" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span>Deep integration with local regulatory frameworks (UPC, PRDM, Estidama)</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="users" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span>Established network across government entities, master developers, and consultancies</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div className="text-xl font-bold text-slate-900 mb-4">Global Experience Applied Locally</div>
+              <div className="space-y-3 text-slate-700">
+                <div className="flex items-start gap-2">
+                  <i data-lucide="globe" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span>Data center expertise from global hyperscale projects (Taiwan, China, Indonesia, Malaysia, Singapore, Japan, Denmark)</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="cpu" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span>Smart infrastructure design patterns from Meta and Google deployments</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="book-open" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span>Construction management frameworks from Parsons' MENA infrastructure portfolio</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="award" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span>ISO standard contributions informing regulatory knowledge base</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+    };
+
+    const Market = () => {
+      useEffect(() => {
+        // Initialize Market Distribution Chart
+        const marketCtx = document.getElementById('marketChart');
+        if (marketCtx) {
+          new Chart(marketCtx, {
+            type: 'pie',
+            data: {
+              labels: ['Residential', 'Infrastructure', 'Commercial', 'Mixed-Use'],
+              datasets: [{
+                data: [30, 30, 25, 15],
+                backgroundColor: ['#3b82f6', '#10b981', '#a855f7', '#f59e0b'],
+                borderWidth: 2,
+                borderColor: '#fff'
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: {
+                    color: '#fff',
+                    font: {
+                      size: 14,
+                      weight: 'bold'
+                    },
+                    padding: 20
+                  }
+                },
+                tooltip: {
+                  callbacks: {
+                    label: function(context) {
+                      return context.label + ': ' + context.parsed + '%';
+                    }
+                  }
+                }
+              }
+            }
+          });
+        }
+      }, []);
+
+      return (
+      <div className="animate-fade-in space-y-12">
+        <div className="text-center mb-16">
+          <h2 className="text-6xl font-bold text-slate-900 mb-6">Market Context</h2>
+          <p className="text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed">
+            Abu Dhabi's construction and development sector represents a massive opportunity for quantimental intelligence.
+          </p>
+        </div>
+
+        {/* Market Size */}
+        <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-2xl p-10 text-white">
+          <div className="text-center mb-8">
+            <h3 className="text-4xl font-bold mb-4">Multi-Billion Dollar Market</h3>
+            <p className="text-xl text-emerald-100">Abu Dhabi Construction Sector Distribution</p>
+          </div>
+          <div className="flex justify-center">
+            <div className="w-full max-w-md">
+              <canvas id="marketChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        {/* Market Characteristics */}
+        <div>
+          <h3 className="text-3xl font-bold text-slate-900 mb-8">Typical Project Types</h3>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-white rounded-xl border-2 border-slate-200 p-6 hover:border-emerald-400 transition-all">
+              <h4 className="text-xl font-bold text-slate-900 mb-3">Master-Planned Communities</h4>
+              <div className="space-y-2 text-slate-700">
+                <div className="flex items-start gap-2">
+                  <i data-lucide="map" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Large-scale mixed-use developments (100-1000+ hectares)</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="users" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Residential, commercial, community facilities</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="trending-up" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Multi-billion AED investment values</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border-2 border-slate-200 p-6 hover:border-emerald-400 transition-all">
+              <h4 className="text-xl font-bold text-slate-900 mb-3">Mixed-Use Developments</h4>
+              <div className="space-y-2 text-slate-700">
+                <div className="flex items-start gap-2">
+                  <i data-lucide="building" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Integrated residential, retail, and office towers</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="zap" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Smart building systems and IoT integration</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="award" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Estidama Pearl and LEED compliance requirements</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border-2 border-slate-200 p-6 hover:border-emerald-400 transition-all">
+              <h4 className="text-xl font-bold text-slate-900 mb-3">Waterfront & Island Developments</h4>
+              <div className="space-y-2 text-slate-700">
+                <div className="flex items-start gap-2">
+                  <i data-lucide="waves" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Coastal reclamation and beachfront projects</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="leaf" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Environmental sustainability emphasis</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="home" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Premium residential and hospitality focus</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl border-2 border-slate-200 p-6 hover:border-emerald-400 transition-all">
+              <h4 className="text-xl font-bold text-slate-900 mb-3">Infrastructure & Public Projects</h4>
+              <div className="space-y-2 text-slate-700">
+                <div className="flex items-start gap-2">
+                  <i data-lucide="map-pin" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Transportation, utilities, and civic facilities</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="shield-check" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Government mandates for smart infrastructure</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="activity" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Integration with city-wide monitoring systems</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Market Dynamics */}
+        <div className="bg-white rounded-2xl border-2 border-slate-200 p-10">
+          <h3 className="text-3xl font-bold text-slate-900 mb-8 text-center">Why This Market, Why Now</h3>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <i data-lucide="trending-up" className="w-8 h-8 text-emerald-600"></i>
+                <div className="text-xl font-bold text-slate-900">Government Mandates</div>
+              </div>
+              <ul className="space-y-2 text-slate-700">
+                <li className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Estidama Pearl requirements for all government projects</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Plan Abu Dhabi 2030 smart infrastructure targets</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>UAE Net Zero 2050 sustainability commitments</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <i data-lucide="users" className="w-8 h-8 text-emerald-600"></i>
+                <div className="text-xl font-bold text-slate-900">Developer Pain Points</div>
+              </div>
+              <ul className="space-y-2 text-slate-700">
+                <li className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>12-18 week consultant coordination cycles</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Disconnected financial, technical, and compliance workstreams</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Version control nightmares across consultant outputs</span>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <i data-lucide="zap" className="w-8 h-8 text-emerald-600"></i>
+                <div className="text-xl font-bold text-slate-900">Technology Readiness</div>
+              </div>
+              <ul className="space-y-2 text-slate-700">
+                <li className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Advanced AI reasoning capabilities enable quantimental synthesis</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Regional regulatory frameworks now digitizable</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 text-emerald-600 mt-1"></i>
+                  <span>Market acceptance of AI-assisted decision-making</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+    };
+
+    const Investment = () => {
+      useEffect(() => {
+        // Initialize Use of Funds Doughnut Chart
+        const fundsCtx = document.getElementById('fundsChart');
+        if (fundsCtx) {
+          new Chart(fundsCtx, {
+            type: 'doughnut',
+            data: {
+              labels: ['Product Development', 'Team Salaries', 'Sales & Marketing', 'Operations'],
+              datasets: [{
+                data: [40, 30, 20, 10],
+                backgroundColor: ['#10b981', '#3b82f6', '#a855f7', '#f59e0b'],
+                borderWidth: 0
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: {
+                legend: {
+                  display: false
+                },
+                tooltip: {
+                  callbacks: {
+                    label: function(context) {
+                      return context.label + ': ' + context.parsed + '%';
+                    }
+                  }
+                }
+              }
+            }
+          });
+        }
+
+        // Initialize 5-Year Financial Chart
+        const financialCtx = document.getElementById('financialChart');
+        if (financialCtx) {
+          new Chart(financialCtx, {
+            type: 'line',
+            data: {
+              labels: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
+              datasets: [
+                {
+                  label: 'Revenue',
+                  data: [180, 450, 870, 1500, 2000],
+                  borderColor: '#10b981',
+                  backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                  borderWidth: 3,
+                  tension: 0.4,
+                  fill: true
+                },
+                {
+                  label: 'Net Income',
+                  data: [-180, -22.5, 218, 540, 720],
+                  borderColor: '#3b82f6',
+                  backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                  borderWidth: 3,
+                  tension: 0.4,
+                  fill: true
+                }
+              ]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              plugins: {
+                legend: {
+                  position: 'top',
+                  labels: {
+                    font: {
+                      size: 14,
+                      weight: 'bold'
+                    }
+                  }
+                },
+                tooltip: {
+                  callbacks: {
+                    label: function(context) {
+                      let label = context.dataset.label || '';
+                      if (label) {
+                        label += ': ';
+                      }
+                      label += context.parsed.y > 0 ? context.parsed.y + 'K' : '(' + Math.abs(context.parsed.y) + 'K)';
+                      return label;
+                    }
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: false,
+                  ticks: {
+                    callback: function(value) {
+                      return value > 0 ? value + 'K' : '(' + Math.abs(value) + 'K)';
+                    }
+                  }
+                }
+              }
+            }
+          });
+        }
+      }, []);
+
+      return (
+      <div className="animate-fade-in space-y-12">
+        <div className="text-center mb-16">
+          <h2 className="text-6xl font-bold text-slate-900 mb-6">Investment Thesis</h2>
+          <p className="text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed">
+            DigitAlchemy's quantimental intelligence platform represents a category-defining opportunity built on 
+            regulatory knowledge, technical differentiation, and operational proof.
+          </p>
+        </div>
+
+        {/* Value Proposition */}
+        <div className="grid md:grid-cols-3 gap-8">
+          <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 text-white rounded-2xl p-8 border-4 border-emerald-800">
+            <div className="text-center">
+              <div className="text-5xl font-bold mb-2">10-20x</div>
+              <div className="text-xl text-emerald-100">Cost Reduction</div>
+              <div className="text-sm text-emerald-200 mt-3">Traditional consulting fees → Platform subscription</div>
+            </div>
+          </div>
+          <div className="bg-gradient-to-br from-purple-600 to-purple-700 text-white rounded-2xl p-8 border-4 border-purple-800">
+            <div className="text-center">
+              <div className="text-5xl font-bold mb-2">2,000x</div>
+              <div className="text-xl text-purple-100">Speed Advantage</div>
+              <div className="text-sm text-purple-200 mt-3">12-18 weeks → &lt;3 minutes</div>
+            </div>
+          </div>
+          <div className="bg-gradient-to-br from-cyan-600 to-cyan-700 text-white rounded-2xl p-8 border-4 border-cyan-800">
+            <div className="text-center">
+              <div className="text-5xl font-bold mb-2">5→1</div>
+              <div className="text-xl text-cyan-100">Consultant Consolidation</div>
+              <div className="text-sm text-cyan-200 mt-3">One platform replaces five specialists</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Why This Will Win */}
+        <div className="bg-white rounded-2xl border-2 border-slate-200 p-10">
+          <h3 className="text-3xl font-bold text-slate-900 mb-8 text-center">Why This Will Win</h3>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div>
+              <div className="text-xl font-bold text-slate-900 mb-4">Technical Moat</div>
+              <div className="space-y-3 text-slate-700">
+                <div className="flex items-start gap-2">
+                  <i data-lucide="shield" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span><span className="font-semibold">Regulatory Knowledge Base:</span> Decade of domain expertise encoded. UPC, PRDM, Estidama, ISO standards mapped to deployments.</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="database" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span><span className="font-semibold">Market Pricing Intelligence:</span> Real regional vendor data across 32+ sensor categories with continuous updates.</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="brain" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span><span className="font-semibold">Quantimental Synthesis:</span> Unique integration of quantitative rigor with fundamental narrative intelligence.</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="shield-check" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span><span className="font-semibold">Compliance Automation:</span> Instant validation against multiple standards simultaneously.</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div className="text-xl font-bold text-slate-900 mb-4">Market Positioning</div>
+              <div className="space-y-3 text-slate-700">
+                <div className="flex items-start gap-2">
+                  <i data-lucide="map-pin" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span><span className="font-semibold">ADGM Headquarters:</span> International framework with local market access.</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="building" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span><span className="font-semibold">Developer Network:</span> Direct access to multi-billion dollar development pipeline.</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="users" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span><span className="font-semibold">Network Effects:</span> Government, master developer, and consultancy connections.</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="trophy" className="w-5 h-5 text-emerald-600 mt-1"></i>
+                  <span><span className="font-semibold">Founder Credibility:</span> Fortune 500 experience + regional Golden Visa status.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Investment Requirements */}
+        <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-10 text-white">
+          <h3 className="text-4xl font-bold mb-8 text-center">Investment Requirements</h3>
+          
+          <div className="grid md:grid-cols-2 gap-8 mb-8">
+            <div className="bg-white/10 backdrop-blur rounded-xl p-8 border border-white/20">
+              <div className="text-center mb-6">
+                <div className="text-5xl font-bold mb-2">AED 1.43M</div>
+                <div className="text-xl text-blue-200 mb-1">USD $388,000</div>
+                <div className="text-sm text-blue-100">Total Investment Required</div>
+              </div>
+              <div className="text-center text-blue-100">
+                <p>18-month runway to break-even</p>
+              </div>
+            </div>
+            
+            <div className="bg-white/10 backdrop-blur rounded-xl p-8 border border-white/20">
+              <div className="text-center mb-6">
+                <div className="text-5xl font-bold mb-2">AED 5.0M</div>
+                <div className="text-xl text-blue-200 mb-1">USD $1.36M</div>
+                <div className="text-sm text-blue-100">5-Year Revenue Target</div>
+              </div>
+              <div className="text-center text-blue-100">
+                <p>Conservative projection</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="bg-white/10 backdrop-blur rounded-xl p-8 border border-white/20 mb-8">
+            <h4 className="text-2xl font-bold mb-6 text-center">Use of Funds</h4>
+            <div className="grid md:grid-cols-2 gap-8">
+              <div className="flex items-center justify-center">
+                <canvas id="fundsChart" className="max-w-sm"></canvas>
+              </div>
+              <div className="space-y-4 flex flex-col justify-center">
+                <div className="flex items-center gap-4">
+                  <div className="w-4 h-4 bg-emerald-500 rounded"></div>
+                  <div className="flex-1">
+                    <div className="font-bold text-lg">Product Development</div>
+                    <div className="text-sm text-blue-200">Regulatory knowledge base, engine development</div>
+                  </div>
+                  <div className="text-xl font-bold">40%</div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-4 h-4 bg-blue-500 rounded"></div>
+                  <div className="flex-1">
+                    <div className="font-bold text-lg">Team Salaries</div>
+                    <div className="text-sm text-blue-200">Core development team</div>
+                  </div>
+                  <div className="text-xl font-bold">30%</div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-4 h-4 bg-purple-500 rounded"></div>
+                  <div className="flex-1">
+                    <div className="font-bold text-lg">Sales & Marketing</div>
+                    <div className="text-sm text-blue-200">GTM strategy, case studies</div>
+                  </div>
+                  <div className="text-xl font-bold">20%</div>
+                </div>
+                <div className="flex items-center gap-4">
+                  <div className="w-4 h-4 bg-amber-500 rounded"></div>
+                  <div className="flex-1">
+                    <div className="font-bold text-lg">Operations</div>
+                    <div className="text-sm text-blue-200">ADGM setup, legal, infrastructure</div>
+                  </div>
+                  <div className="text-xl font-bold">10%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-emerald-500/20 backdrop-blur rounded-xl p-6 border-2 border-emerald-300 text-center">
+              <div className="text-3xl font-bold mb-2">Month 18</div>
+              <div className="text-lg text-emerald-200">Break-Even</div>
+              <div className="text-sm text-emerald-100 mt-2">Mid Year 2 (2026)</div>
+            </div>
+            <div className="bg-yellow-500/20 backdrop-blur rounded-xl p-6 border-2 border-yellow-300 text-center">
+              <div className="text-3xl font-bold mb-2">3.5x ROI</div>
+              <div className="text-lg text-yellow-200">5-Year Return</div>
+              <div className="text-sm text-yellow-100 mt-2">End of Year 5</div>
+            </div>
+            <div className="bg-purple-500/20 backdrop-blur rounded-xl p-6 border-2 border-purple-300 text-center">
+              <div className="text-3xl font-bold mb-2">65-70%</div>
+              <div className="text-lg text-purple-200">Gross Margin</div>
+              <div className="text-sm text-purple-100 mt-2">AI efficiency at scale</div>
+            </div>
+          </div>
+        </div>
+
+        {/* 5-Year Projections */}
+        <div className="bg-white rounded-2xl border-2 border-slate-200 p-10">
+          <h3 className="text-3xl font-bold text-slate-900 mb-8 text-center">5-Year Financial Projections</h3>
+          <div className="bg-white rounded-xl p-8 border-2 border-slate-200 mb-8">
+            <canvas id="financialChart" className="w-full" style={{maxHeight: '400px'}}></canvas>
+          </div>
+          <div className="mt-8 grid md:grid-cols-2 gap-6">
+            <div className="bg-slate-50 rounded-xl p-6 border border-slate-200">
+              <div className="flex items-center gap-3 mb-3">
+                <i data-lucide="trending-up" className="w-6 h-6 text-emerald-600"></i>
+                <div className="font-bold text-slate-900">Revenue Growth</div>
+              </div>
+              <p className="text-slate-700 text-sm">Conservative projections based on 10-15 enterprise clients by Year 3, expanding to 20-25 clients by Year 5 with recurring subscription revenue.</p>
+            </div>
+            <div className="bg-slate-50 rounded-xl p-6 border border-slate-200">
+              <div className="flex items-center gap-3 mb-3">
+                <i data-lucide="cpu" className="w-6 h-6 text-purple-600"></i>
+                <div className="font-bold text-slate-900">AI Efficiency Driver</div>
+              </div>
+              <p className="text-slate-700 text-sm">20 automated AI systems reduce operational overhead by 40%, enabling industry-leading gross margins of 65-70% at scale without proportional headcount growth.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Competitive Landscape */}
+        <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-10 text-white">
+          <h3 className="text-3xl font-bold mb-8 text-center">Competitive Landscape</h3>
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+              <div className="text-xl font-bold mb-3 text-red-400">Traditional Consultants</div>
+              <div className="space-y-2 text-sm text-slate-300">
+                <div className="flex items-start gap-2">
+                  <i data-lucide="x" className="w-4 h-4 text-red-400 mt-1"></i>
+                  <span>Disconnected deliverables across teams</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="x" className="w-4 h-4 text-red-400 mt-1"></i>
+                  <span>12-18 week coordination cycles</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="x" className="w-4 h-4 text-red-400 mt-1"></i>
+                  <span>Version control nightmares</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="x" className="w-4 h-4 text-red-400 mt-1"></i>
+                  <span>Manual compliance checking</span>
+                </div>
+              </div>
+            </div>
+            <div className="bg-white/10 backdrop-blur rounded-xl p-6 border border-white/20">
+              <div className="text-xl font-bold mb-3 text-yellow-400">Generic AI Tools</div>
+              <div className="space-y-2 text-sm text-slate-300">
+                <div className="flex items-start gap-2">
+                  <i data-lucide="x" className="w-4 h-4 text-yellow-400 mt-1"></i>
+                  <span>No regulatory knowledge</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="x" className="w-4 h-4 text-yellow-400 mt-1"></i>
+                  <span>Generic cost estimates</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="x" className="w-4 h-4 text-yellow-400 mt-1"></i>
+                  <span>Cannot generate technical outputs</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="x" className="w-4 h-4 text-yellow-400 mt-1"></i>
+                  <span>Requires manual integration</span>
+                </div>
+              </div>
+            </div>
+            <div className="bg-gradient-to-br from-emerald-600 to-emerald-700 rounded-xl p-6 border-2 border-emerald-400">
+              <div className="text-xl font-bold mb-3">DigitAlchemy</div>
+              <div className="space-y-2 text-sm text-emerald-100">
+                <div className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 mt-1"></i>
+                  <span>Single digital thread across all outputs</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 mt-1"></i>
+                  <span>&lt;3 minute complete intelligence</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 mt-1"></i>
+                  <span>Automatic synchronization</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <i data-lucide="check" className="w-4 h-4 mt-1"></i>
+                  <span>Real-time compliance validation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Go-to-Market Strategy */}
+        <div className="bg-white rounded-2xl border-2 border-slate-200 p-10">
+          <h3 className="text-3xl font-bold text-slate-900 mb-4 text-center">Go-to-Market Strategy</h3>
+          <div className="text-center mb-8">
+            <div className="inline-block bg-emerald-100 text-emerald-800 px-6 py-2 rounded-full font-semibold">
+              Commercial Launch: Q2 2026
+            </div>
+          </div>
+          <div className="space-y-6">
+            <div className="flex items-start gap-6">
+              <div className="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-xl">1</div>
+              <div>
+                <div className="text-xl font-bold text-slate-900 mb-2">Prove Value with Pilot Projects (Q1 2025 - Q1 2026)</div>
+                <p className="text-slate-600">Deploy platform on initial live projects in Abu Dhabi during development phase. Generate quantifiable ROI data (time savings, cost reduction, compliance acceleration) for case studies and reference selling ahead of commercial launch.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-6">
+              <div className="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-xl">2</div>
+              <div>
+                <div className="text-xl font-bold text-slate-900 mb-2">Commercial Launch - Master Developers (Q2 2026)</div>
+                <p className="text-slate-600">Target major Abu Dhabi master developers (Aldar, ADQ portfolio companies, government entities) with proven case studies. Position as "consultant replacement" saving 12-18 weeks per project with 10-20x cost reduction.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-6">
+              <div className="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-xl">3</div>
+              <div>
+                <div className="text-xl font-bold text-slate-900 mb-2">Government Procurement (Q3-Q4 2026)</div>
+                <p className="text-slate-600">Package platform for government entities requiring Estidama/ISO compliance automation. Position as efficiency tool for Plan Abu Dhabi 2030 implementation and smart city initiatives.</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-6">
+              <div className="w-16 h-16 bg-emerald-600 rounded-full flex items-center justify-center flex-shrink-0 text-white font-bold text-xl">4</div>
+              <div>
+                <div className="text-xl font-bold text-slate-900 mb-2">Regional Expansion (2027+)</div>
+                <p className="text-slate-600">Adapt regulatory knowledge base for Dubai (LEED/Green Building), Saudi Arabia (Mostadam), and GCC markets. Leverage ADGM framework for international business development.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* The Opportunity */}
+        <div className="bg-gradient-to-br from-emerald-900 to-slate-900 rounded-2xl p-10 text-white text-center">
+          <h3 className="text-4xl font-bold mb-6">The Opportunity</h3>
+          <p className="text-2xl text-emerald-200 max-w-3xl mx-auto leading-relaxed mb-8">
+            Invest in the platform that transforms how urban development projects are planned, modeled, and executed. 
+            Quantimental intelligence is the future of decision-ready development intelligence.
+          </p>
+          <div className="flex items-center justify-center gap-6 text-lg">
+            <div className="bg-white/10 backdrop-blur rounded-xl px-8 py-4 border border-white/20">
+              <div className="text-emerald-400 font-bold mb-1">Category-Defining</div>
+              <div className="text-slate-300 text-sm">First quantimental platform</div>
+            </div>
+            <div className="bg-white/10 backdrop-blur rounded-xl px-8 py-4 border border-white/20">
+              <div className="text-emerald-400 font-bold mb-1">Technical Moat</div>
+              <div className="text-slate-300 text-sm">Decade of regulatory intelligence</div>
+            </div>
+            <div className="bg-white/10 backdrop-blur rounded-xl px-8 py-4 border border-white/20">
+              <div className="text-emerald-400 font-bold mb-1">Proven Team</div>
+              <div className="text-slate-300 text-sm">Fortune 500 execution track record</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+    };
+
+    ReactDOM.render(<App />, document.getElementById('root'));
+  </script>
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</body>
+</html>
